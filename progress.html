@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>进度 - 数字人文概念工坊</title>
+
+  <!-- SEO 基础 -->
+  <meta name="description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta name="keywords" content="数字人文,学习,知识,概念,进度">
+  <meta name="author" content="乔木">
+  <meta name="language" content="zh-CN">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="/progress.html">
+
+  <!-- Open Graph (社交分享) -->
+  <meta property="og:title" content="进度 - 数字人文概念工坊">
+  <meta property="og:description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/progress.html">
+  <meta property="og:image" content="/icon-512.png">
+  <meta property="og:site_name" content="数字人文概念工坊">
+  <meta property="og:locale" content="zh_CN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vista8">
+  <meta name="twitter:creator" content="@vista8">
+  <meta name="twitter:title" content="进度 - 数字人文概念工坊">
+  <meta name="twitter:description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta name="twitter:image" content="/icon-512.png">
+
+  <!-- Favicon (简单的 emoji data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <!-- PWA 支持 -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FBBF24">
+
+  <!-- iOS Safari PWA 支持 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="数字人文学习">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="css/minimal.css">
+</head>
+<body>
+  <!-- 导航 -->
+  <nav class="nav container">
+    <a href="index.html" class="nav-logo">数字人文概念工坊</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="learn.html" class="nav-link">学习</a>
+      <a href="flashcard.html" class="nav-link">闪卡</a>
+      <a href="roots.html" class="nav-link">索引</a>
+      <a href="progress.html" class="nav-link active">进度</a>
+    </div>
+  </nav>
+
+  <!-- 进度内容 -->
+  <main class="container">
+    <h1 style="margin-bottom: var(--spacing-6);">学习进度</h1>
+    
+    <!-- 学习统计 -->
+    <div style="margin-bottom: var(--spacing-6);">
+      <h2 style="margin-bottom: var(--spacing-4);">学习统计</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value" id="totalViewed">0</div>
+          <div class="stat-label">已查看</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="totalMastered">0</div>
+          <div class="stat-label">已掌握</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="masteryPercentage">0%</div>
+          <div class="stat-label">掌握率</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 学习进度条 -->
+    <div style="margin-bottom: var(--spacing-6);">
+      <h2 style="margin-bottom: var(--spacing-2);">总体进度</h2>
+      <div class="progress-bar">
+        <div class="progress-fill" id="overallProgress"></div>
+      </div>
+      <p style="text-align: right; font-size: 0.9rem; color: var(--text-secondary);" id="progressText">0/20</p>
+    </div>
+
+    <!-- 已掌握概念 -->
+    <div style="margin-bottom: var(--spacing-6);">
+      <h2 style="margin-bottom: var(--spacing-4);">已掌握概念</h2>
+      <ul class="list" id="masteredList">
+        <!-- 已掌握概念将通过JavaScript动态生成 -->
+      </ul>
+    </div>
+
+    <!-- 未掌握概念 -->
+    <div style="margin-bottom: var(--spacing-6);">
+      <h2 style="margin-bottom: var(--spacing-4);">未掌握概念</h2>
+      <ul class="list" id="unmasteredList">
+        <!-- 未掌握概念将通过JavaScript动态生成 -->
+      </ul>
+    </div>
+
+    <!-- 重置进度 -->
+    <div style="margin-bottom: var(--spacing-6);">
+      <button class="btn btn-secondary" id="resetProgressBtn">重置所有进度</button>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-tagline">数字时代的人文探索</div>
+      <p class="footer-description">基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。</p>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="js/wordData.js"></script>
+  <script src="js/siteConfig.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 检查WordRoots是否加载
+      if (typeof WordRoots !== 'undefined' && WordRoots.length > 0) {
+        initProgress();
+      } else {
+        console.error('WordRoots not loaded');
+      }
+    });
+
+    // 初始化进度页面
+    function initProgress() {
+      // 更新统计数据
+      updateStats();
+
+      // 显示已掌握和未掌握概念
+      displayConceptLists();
+
+      // 绑定重置进度按钮事件
+      document.getElementById('resetProgressBtn').addEventListener('click', function() {
+        if (confirm('确定要重置所有学习进度吗？此操作不可恢复。')) {
+          storageManager.resetProgress();
+          updateStats();
+          displayConceptLists();
+          alert('进度已重置！');
+        }
+      });
+    }
+
+    // 更新统计数据
+    function updateStats() {
+      const stats = storageManager.getStats();
+      const totalConcepts = WordRoots.length;
+      const totalViewed = stats.totalViewed;
+      const totalMastered = stats.totalMastered;
+      const masteryPercentage = totalConcepts > 0 ? Math.round((totalMastered / totalConcepts) * 100) : 0;
+
+      // 更新UI
+      document.getElementById('totalViewed').textContent = totalViewed;
+      document.getElementById('totalMastered').textContent = totalMastered;
+      document.getElementById('masteryPercentage').textContent = `${masteryPercentage}%`;
+      document.getElementById('overallProgress').style.width = `${masteryPercentage}%`;
+      document.getElementById('progressText').textContent = `${totalMastered}/${totalConcepts}`;
+    }
+
+    // 显示概念列表
+    function displayConceptLists() {
+      const masteredList = document.getElementById('masteredList');
+      const unmasteredList = document.getElementById('unmasteredList');
+
+      // 清空列表
+      masteredList.innerHTML = '';
+      unmasteredList.innerHTML = '';
+
+      // 分类概念
+      const masteredConcepts = WordRoots.filter(concept => storageManager.isMastered(concept.id));
+      const unmasteredConcepts = WordRoots.filter(concept => !storageManager.isMastered(concept.id));
+
+      // 显示已掌握概念
+      if (masteredConcepts.length === 0) {
+        masteredList.innerHTML = '<li class="list-item" style="text-align: center; color: var(--text-secondary);">还没有掌握任何概念</li>';
+      } else {
+        masteredConcepts.forEach(concept => {
+          const li = document.createElement('li');
+          li.className = 'list-item';
+          li.innerHTML = `
+            <a href="learn.html" onclick="localStorage.setItem('currentLearningIndex', ${WordRoots.findIndex(c => c.id === concept.id)});">
+              <strong>${concept.root}</strong>
+              <span style="display: block; font-size: 0.9rem; color: var(--text-secondary);">${concept.meaning}</span>
+            </a>
+          `;
+          masteredList.appendChild(li);
+        });
+      }
+
+      // 显示未掌握概念
+      if (unmasteredConcepts.length === 0) {
+        unmasteredList.innerHTML = '<li class="list-item" style="text-align: center; color: var(--text-secondary);">已掌握所有概念！</li>';
+      } else {
+        unmasteredConcepts.forEach(concept => {
+          const li = document.createElement('li');
+          li.className = 'list-item';
+          li.innerHTML = `
+            <a href="learn.html" onclick="localStorage.setItem('currentLearningIndex', ${WordRoots.findIndex(c => c.id === concept.id)});">
+              <strong>${concept.root}</strong>
+              <span style="display: block; font-size: 0.9rem; color: var(--text-secondary);">${concept.meaning}</span>
+            </a>
+          `;
+          unmasteredList.appendChild(li);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

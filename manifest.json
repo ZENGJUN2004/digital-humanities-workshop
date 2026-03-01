@@ -1,0 +1,42 @@
+{
+  "name": "数字人文概念工坊",
+  "short_name": "数字人文",
+  "description": "基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9FAFB",
+  "theme_color": "#FBBF24",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "orientation": "portrait",
+  "categories": ["education", "learning", "humanities"],
+  "lang": "zh-CN",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "shortcuts": [
+    {
+      "name": "学习",
+      "short_name": "学习",
+      "description": "开始学习数字人文概念",
+      "url": "/learn.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "闪卡",
+      "short_name": "闪卡",
+      "description": "使用闪卡记忆概念",
+      "url": "/flashcard.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

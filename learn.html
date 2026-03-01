@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习 - 数字人文概念工坊</title>
+
+  <!-- SEO 基础 -->
+  <meta name="description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta name="keywords" content="数字人文,学习,知识,概念">
+  <meta name="author" content="乔木">
+  <meta name="language" content="zh-CN">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="/learn.html">
+
+  <!-- Open Graph (社交分享) -->
+  <meta property="og:title" content="学习 - 数字人文概念工坊">
+  <meta property="og:description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/learn.html">
+  <meta property="og:image" content="/icon-512.png">
+  <meta property="og:site_name" content="数字人文概念工坊">
+  <meta property="og:locale" content="zh_CN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vista8">
+  <meta name="twitter:creator" content="@vista8">
+  <meta name="twitter:title" content="学习 - 数字人文概念工坊">
+  <meta name="twitter:description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta name="twitter:image" content="/icon-512.png">
+
+  <!-- Favicon (简单的 emoji data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <!-- PWA 支持 -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FBBF24">
+
+  <!-- iOS Safari PWA 支持 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="数字人文学习">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="css/minimal.css">
+</head>
+<body>
+  <!-- 导航 -->
+  <nav class="nav container">
+    <a href="index.html" class="nav-logo">数字人文概念工坊</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="learn.html" class="nav-link active">学习</a>
+      <a href="flashcard.html" class="nav-link">闪卡</a>
+      <a href="roots.html" class="nav-link">索引</a>
+      <a href="progress.html" class="nav-link">进度</a>
+    </div>
+  </nav>
+
+  <!-- 学习内容 -->
+  <main class="container">
+    <h1 style="margin-bottom: var(--spacing-6);">渐进式学习</h1>
+    
+    <!-- 进度条 -->
+    <div style="margin-bottom: var(--spacing-6);">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p style="text-align: right; font-size: 0.9rem; color: var(--text-secondary);" id="progressText">0/20</p>
+    </div>
+
+    <!-- 学习卡片 -->
+    <div class="learn-card" id="learnCard">
+      <h2 id="conceptTitle">加载中...</h2>
+      <p style="font-weight: 500; color: var(--text-secondary); margin-bottom: var(--spacing-3);" id="conceptOrigin">加载中...</p>
+      <p style="margin-bottom: var(--spacing-4);" id="conceptMeaning">加载中...</p>
+      <div style="margin-bottom: var(--spacing-4);">
+        <h3 style="margin-bottom: var(--spacing-2);">详细说明</h3>
+        <div id="conceptDescription">加载中...</div>
+      </div>
+      <div style="margin-bottom: var(--spacing-4);">
+        <h3 style="margin-bottom: var(--spacing-2);">应用案例</h3>
+        <div id="conceptExamples">加载中...</div>
+      </div>
+      <div style="margin-bottom: var(--spacing-4);">
+        <h3 style="margin-bottom: var(--spacing-2);">知识测试</h3>
+        <div id="conceptQuiz">加载中...</div>
+      </div>
+      <div class="learn-navigation">
+        <button class="btn btn-secondary" id="prevBtn" disabled>上一个</button>
+        <button class="btn btn-primary" id="markBtn">标记已掌握</button>
+        <button class="btn btn-secondary" id="nextBtn">下一个</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-tagline">数字时代的人文探索</div>
+      <p class="footer-description">基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。</p>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="js/wordData.js"></script>
+  <script src="js/siteConfig.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    let currentIndex = 0;
+
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 检查WordRoots是否加载
+      if (typeof WordRoots !== 'undefined' && WordRoots.length > 0) {
+        initLearning();
+      } else {
+        console.error('WordRoots not loaded');
+      }
+    });
+
+    // 初始化学习
+    function initLearning() {
+      // 尝试从本地存储获取当前进度
+      const savedIndex = localStorage.getItem('currentLearningIndex');
+      if (savedIndex) {
+        currentIndex = parseInt(savedIndex);
+      }
+
+      // 显示当前概念
+      showConcept(currentIndex);
+
+      // 绑定按钮事件
+      document.getElementById('prevBtn').addEventListener('click', function() {
+        if (currentIndex > 0) {
+          currentIndex--;
+          saveCurrentIndex();
+          showConcept(currentIndex);
+        }
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', function() {
+        if (currentIndex < WordRoots.length - 1) {
+          currentIndex++;
+          saveCurrentIndex();
+          showConcept(currentIndex);
+        }
+      });
+
+      document.getElementById('markBtn').addEventListener('click', function() {
+        storageManager.markAsMastered(WordRoots[currentIndex].id);
+        alert('已标记为已掌握！');
+      });
+    }
+
+    // 保存当前索引
+    function saveCurrentIndex() {
+      localStorage.setItem('currentLearningIndex', currentIndex);
+    }
+
+    // 显示概念
+    function showConcept(index) {
+      const concept = WordRoots[index];
+      if (!concept) return;
+
+      // 更新UI
+      document.getElementById('conceptTitle').textContent = concept.root;
+      document.getElementById('conceptOrigin').textContent = concept.origin;
+      document.getElementById('conceptMeaning').textContent = concept.meaning;
+      document.getElementById('conceptDescription').textContent = concept.description;
+
+      // 显示例子
+      const examplesContainer = document.getElementById('conceptExamples');
+      examplesContainer.innerHTML = '';
+      concept.examples.forEach((example, i) => {
+        const exampleDiv = document.createElement('div');
+        exampleDiv.style.marginBottom = 'var(--spacing-2)';
+        exampleDiv.innerHTML = `
+          <strong>${i + 1}. ${example.word}</strong>: ${example.meaning}
+          <p style="margin-top: 4px; font-size: 0.9rem;">${example.explanation}</p>
+        `;
+        examplesContainer.appendChild(exampleDiv);
+      });
+
+      // 显示测试题
+      const quizContainer = document.getElementById('conceptQuiz');
+      quizContainer.innerHTML = `
+        <p style="margin-bottom: var(--spacing-2);">${concept.quiz.question}</p>
+        <div style="display: flex; flex-direction: column; gap: var(--spacing-2);">
+          ${concept.quiz.options.map((option, i) => `
+            <button class="quiz-option" data-index="${i}">${option}</button>
+          `).join('')}
+        </div>
+        <p style="margin-top: var(--spacing-2); font-size: 0.9rem; color: var(--text-secondary);" id="quizFeedback"></p>
+      `;
+
+      // 绑定测试题选项点击事件
+      const quizOptions = quizContainer.querySelectorAll('.quiz-option');
+      quizOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          const selectedIndex = parseInt(this.dataset.index);
+          const correctIndex = concept.quiz.correctAnswer;
+          
+          // 禁用所有选项
+          quizOptions.forEach(opt => opt.disabled = true);
+          
+          // 标记正确和错误选项
+          quizOptions.forEach((opt, i) => {
+            if (i === correctIndex) {
+              opt.classList.add('correct');
+            } else if (i === selectedIndex && i !== correctIndex) {
+              opt.classList.add('incorrect');
+            }
+          });
+          
+          // 显示反馈
+          const feedback = document.getElementById('quizFeedback');
+          if (selectedIndex === correctIndex) {
+            feedback.textContent = '回答正确！';
+            feedback.style.color = '#10B981';
+            // 记录测试结果
+            storageManager.recordQuizResult(concept.id, 1);
+          } else {
+            feedback.textContent = '回答错误，请再试一次！';
+            feedback.style.color = '#EF4444';
+            // 记录测试结果
+            storageManager.recordQuizResult(concept.id, 0);
+          }
+        });
+      });
+
+      // 更新进度条
+      updateProgressBar();
+
+      // 更新按钮状态
+      document.getElementById('prevBtn').disabled = index === 0;
+      document.getElementById('nextBtn').disabled = index === WordRoots.length - 1;
+
+      // 标记为已查看
+      storageManager.markAsViewed(concept.id);
+    }
+
+    // 更新进度条
+    function updateProgressBar() {
+      const total = WordRoots.length;
+      const progress = ((currentIndex + 1) / total) * 100;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+      document.getElementById('progressText').textContent = `${currentIndex + 1}/${total}`;
+    }
+  </script>
+</body>
+</html>

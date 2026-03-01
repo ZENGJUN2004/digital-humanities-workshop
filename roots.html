@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>索引 - 数字人文概念工坊</title>
+
+  <!-- SEO 基础 -->
+  <meta name="description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta name="keywords" content="数字人文,学习,知识,概念,索引">
+  <meta name="author" content="乔木">
+  <meta name="language" content="zh-CN">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="/roots.html">
+
+  <!-- Open Graph (社交分享) -->
+  <meta property="og:title" content="索引 - 数字人文概念工坊">
+  <meta property="og:description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/roots.html">
+  <meta property="og:image" content="/icon-512.png">
+  <meta property="og:site_name" content="数字人文概念工坊">
+  <meta property="og:locale" content="zh_CN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vista8">
+  <meta name="twitter:creator" content="@vista8">
+  <meta name="twitter:title" content="索引 - 数字人文概念工坊">
+  <meta name="twitter:description" content="基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。">
+  <meta name="twitter:image" content="/icon-512.png">
+
+  <!-- Favicon (简单的 emoji data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <!-- PWA 支持 -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FBBF24">
+
+  <!-- iOS Safari PWA 支持 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="数字人文学习">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="css/minimal.css">
+</head>
+<body>
+  <!-- 导航 -->
+  <nav class="nav container">
+    <a href="index.html" class="nav-logo">数字人文概念工坊</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="learn.html" class="nav-link">学习</a>
+      <a href="flashcard.html" class="nav-link">闪卡</a>
+      <a href="roots.html" class="nav-link active">索引</a>
+      <a href="progress.html" class="nav-link">进度</a>
+    </div>
+  </nav>
+
+  <!-- 索引内容 -->
+  <main class="container">
+    <h1 style="margin-bottom: var(--spacing-6);">概念索引</h1>
+    
+    <!-- 搜索和筛选 -->
+    <div style="margin-bottom: var(--spacing-6);">
+      <input type="text" class="search" id="searchInput" placeholder="搜索概念...">
+      <div style="display: flex; gap: var(--spacing-2); margin-bottom: var(--spacing-4);">
+        <button class="btn btn-secondary" id="filterAll">全部</button>
+        <button class="btn btn-secondary" id="filterMastered">已掌握</button>
+        <button class="btn btn-secondary" id="filterUnmastered">未掌握</button>
+      </div>
+    </div>
+
+    <!-- 概念网格 -->
+    <div class="grid" id="conceptGrid">
+      <!-- 概念卡片将通过JavaScript动态生成 -->
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-tagline">数字时代的人文探索</div>
+      <p class="footer-description">基于数字人文的理论框架，用20个核心概念解释数字时代的人文研究方法。从文本分析到数据可视化，从数字叙事到数字考古，让你全面了解数字人文的魅力。</p>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="js/wordData.js"></script>
+  <script src="js/siteConfig.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 检查WordRoots是否加载
+      if (typeof WordRoots !== 'undefined' && WordRoots.length > 0) {
+        initIndex();
+      } else {
+        console.error('WordRoots not loaded');
+      }
+    });
+
+    // 初始化索引
+    function initIndex() {
+      // 显示所有概念
+      displayConcepts(WordRoots);
+
+      // 绑定搜索事件
+      document.getElementById('searchInput').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const filteredConcepts = WordRoots.filter(concept => 
+          concept.root.toLowerCase().includes(searchTerm) ||
+          concept.meaning.toLowerCase().includes(searchTerm) ||
+          concept.description.toLowerCase().includes(searchTerm)
+        );
+        displayConcepts(filteredConcepts);
+      });
+
+      // 绑定筛选按钮事件
+      document.getElementById('filterAll').addEventListener('click', function() {
+        displayConcepts(WordRoots);
+      });
+
+      document.getElementById('filterMastered').addEventListener('click', function() {
+        const masteredConcepts = WordRoots.filter(concept => storageManager.isMastered(concept.id));
+        displayConcepts(masteredConcepts);
+      });
+
+      document.getElementById('filterUnmastered').addEventListener('click', function() {
+        const unmasteredConcepts = WordRoots.filter(concept => !storageManager.isMastered(concept.id));
+        displayConcepts(unmasteredConcepts);
+      });
+    }
+
+    // 显示概念
+    function displayConcepts(concepts) {
+      const grid = document.getElementById('conceptGrid');
+      grid.innerHTML = '';
+
+      if (concepts.length === 0) {
+        grid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-secondary);">没有找到匹配的概念</p>';
+        return;
+      }
+
+      concepts.forEach(concept => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        
+        // 检查是否已掌握
+        const isMastered = storageManager.isMastered(concept.id);
+        const masteredBadge = isMastered ? '<span style="display: inline-block; background-color: #10B981; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; margin-left: var(--spacing-2);">已掌握</span>' : '';
+
+        card.innerHTML = `
+          <h3>${concept.root}${masteredBadge}</h3>
+          <p style="margin-bottom: var(--spacing-2); font-size: 0.9rem; color: var(--text-secondary);">${concept.origin}</p>
+          <p style="margin-bottom: var(--spacing-3); font-size: 0.9rem;">${concept.meaning}</p>
+          <a href="learn.html" class="btn btn-secondary" style="font-size: 0.9rem; padding: var(--spacing-1) var(--spacing-2);" onclick="localStorage.setItem('currentLearningIndex', ${WordRoots.findIndex(c => c.id === concept.id)});">学习这个概念</a>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
